@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <templates xml:space="preserve">
+    <t t-name="odoomind.ChatBox">
+      <div class="odoomind-chatbox" style="display:none; position:fixed; bottom:80px; right:20px; width:350px; height:450px; background:#fff; border:1px solid #ccc; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.2); z-index:9999;">
+        <div class="odoomind-chat-header" style="background:#007bff; color:white; padding:10px; border-top-left-radius:10px; border-top-right-radius:10px;">
+          OdooMind Chat
+          <span t-on-click="toggleChat" style="float:right; cursor:pointer;">✖</span>
+        </div>
+        <div class="odoomind-chat-messages" style="padding:10px; overflow-y:auto; height:340px;"></div>
+        <div class="odoomind-chat-input" style="padding:10px;">
+          <input type="text" t-att-value="state.message" placeholder="Type a message..." style="width:80%;" />
+          <button t-on-click="sendMessage" style="width:18%;">Send</button>
+        </div>
+      </div>
+    </t>
+  </templates>
+</odoo>
+
+

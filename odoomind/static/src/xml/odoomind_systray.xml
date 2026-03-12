@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="odoomind.Systray" owl="1">
+        <div class="o_odoomind_container">
+
+            <!-- 🌱 Systray Icon -->
+            <button class="o-dropdown dropdown-toggle dropdown"
+                    t-on-click="toggleChat"
+                    title="OdooMind AI Assistant">
+                <i class="fa fa-android fa-lg o_odoomind_icon" aria-label="OdooMind"></i>
+            </button>
+
+            <!-- 💬 Chat Box -->
+            <div t-if="state.visible" class="odoomind-chatbox">
+
+                <!-- Header -->
+                <div class="odoomind-chat-header">
+                    <span>OdooMind Chat</span>
+                    <div class="odoomind-controls">
+                        <!-- optional: voice toggle icon -->
+                        <i t-if="state.voiceEnabled" class="fa fa-volume-up toggle-voice" title="Voice ON"
+                           t-on-click="() => state.voiceEnabled = false"/>
+                        <i t-if="!state.voiceEnabled" class="fa fa-volume-off toggle-voice" title="Voice OFF"
+                           t-on-click="() => state.voiceEnabled = true"/>
+                        <span t-on-click="toggleChat" class="odoomind-close">✖</span>
+                    </div>
+                </div>
+
+                <!-- Messages (scrollable) -->
+                <div class="odoomind-chat-messages">
+                    <t t-foreach="state.messages" t-as="msg" t-key="msg.timestamp">
+                        <div t-att-class="'odoomind-message ' + (msg.fromUser ? 'user' : 'bot')">
+                            <t t-esc="msg.text"/>
+                        </div>
+                    </t>
+                </div>
+
+                <!-- Input -->
+                <div class="odoomind-chat-input">
+                    <button class="odoomind-mic-btn" t-on-click="recordVoice" title="Record voice">
+                        <i class="fa fa-microphone"></i>
+                    </button>
+
+                    <input type="text"
+                           t-model="state.message"
+                           t-on-input="onInputChange"
+                           t-on-keydown="onEnterKey"
+                           placeholder="Type a message..."
+                           class="odoomind-input"/>
+
+                    <button t-on-click="sendMessage" class="odoomind-send-btn">
+                        Send
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,103 @@
+.o_odoomind_container {
+    position: relative;
+}
+
+.o_odoomind_icon {
+    color: #fff;
+    cursor: pointer;
+}
+
+.odoomind-chatbox {
+    position: fixed;
+    bottom: 40px;
+    right: 20px;
+    width: 350px;
+    height: 450px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+}
+
+.odoomind-chat-header {
+    background: #209ed0;
+    color: white;
+    padding: 10px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.odoomind-chat-header .odoomind-close {
+    background: #fff;
+    cursor: pointer;
+}
+
+.odoomind-chat-messages {
+    padding: 10px;
+    overflow-y: scroll;
+    flex-grow: 1;
+    scrollbar-width: thin;
+    scrollbar-color: #888 #e2e3e4;
+}
+.odoomind-chat-messages::-webkit-scrollbar {
+    width: 3x;
+}
+
+.odoomind-chat-messages::-webkit-scrollbar-track {
+    background: #e2e3e4;
+    border-radius: 4px;
+}
+
+.odoomind-chat-messages::-webkit-scrollbar-thumb {
+    background-color: #e2e3e4;
+    border-radius: 4px;
+    border: 2px solid #e2e3e4;
+}
+
+.odoomind-message {
+    margin-bottom: 5px;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.odoomind-message.user {
+    background-color: #dcf8c6;
+    text-align: right;
+}
+
+.odoomind-message.bot {
+    background-color: #f1f0f0;
+    text-align: left;
+}
+
+.odoomind-chat-input {
+    padding: 10px;
+    display: flex;
+    gap: 5px;
+}
+
+.odoomind-chat-input input {
+    flex-grow: 1;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.odoomind-chat-input button {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    background: #209ed0;
+    color: white;
+    cursor: pointer;
+}
+
+.odoomind-chat-input button:hover {
+    background: #19789b;
+}
